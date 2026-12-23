@@ -23,7 +23,7 @@ RUN set -eux; \
 		'datasets>=5.0.1' \
 		'multidict>=6.9.1' \
 		'Werkzeug>=3.1.9' \
-		'wandb>=0.31.3' \
+		'wandb>=0.32.0' \
 		'filelock>=4.3.0' \
 		'onnx>=1.22.0' \
 		'tornado>=6.6.1'; \
@@ -77,6 +77,7 @@ RUN set -eux; \
 	check_dpkg_ge perl-modules-5.38 '5.38.2-3.2ubuntu0.7'; \
 	check_dpkg_ge libssh-4 '0.10.6-2ubuntu0.6'; \
 	check_dpkg_ge libdbus-1-3 '1.14.10-4ubuntu4.2'; \
+	check_dpkg_ge gcc-13-x86-64-linux-gnu '13.3.0-6ubuntu2~24.04.2'; \
 	for removed in icu-devtools nsight-systems-cli-2026.5.2; do \
 		if dpkg-query -W -f='${Status}' "$removed" 2>/dev/null | grep -q 'install ok installed'; then \
 			printf '%s\n' "$removed must not be installed" >&2; \
@@ -97,7 +98,7 @@ RUN set -eux; \
 		'    "datasets": "5.0.1",' \
 		'    "multidict": "6.9.1",' \
 		'    "Werkzeug": "3.1.9",' \
-		'    "wandb": "0.31.3",' \
+		'    "wandb": "0.32.0",' \
 		'    "filelock": "4.3.0",' \
 		'    "onnx": "1.22.0",' \
 		'    "aiohttp": "3.14.3",' \
